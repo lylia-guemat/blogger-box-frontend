@@ -2,13 +2,15 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { catchError, Observable, of } from 'rxjs';
 import { Post, PostCreateInput } from '../data/post';
+import { environment } from '../environment/environment';
+
 
 @Injectable({
   providedIn: 'root',
 })
 export class PostService {
 
-  private postsUrl = 'http://localhost:8080/v1/posts';
+  private postsUrl = `${environment.apiUrl}v1/posts`;
 
   constructor(private http: HttpClient) {}
 

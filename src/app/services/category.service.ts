@@ -8,7 +8,7 @@ import { Observable, of } from 'rxjs';
 })
 export class CategoryService {
 
-  private categoriesUrl = 'http://localhost:8080/v1/categories';
+  private categoriesUrl = `http://localhost:8080/v1/categories`;
 
   constructor(private http: HttpClient) { }
 
