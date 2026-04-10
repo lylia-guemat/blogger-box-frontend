@@ -16,6 +16,6 @@ export class PostList implements OnInit {
   constructor(private postService: PostService) {}
 
   ngOnInit(): void {
-    this.posts$ = this.postService.getPosts();
+    this.posts$ = this.postService.getAll()
   }
 }
