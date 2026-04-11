@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { Category } from '../../data/category';
 import { CategoryService } from '../../services/category.service';
 import { PostService } from '../../services/post.service';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-add-post',
@@ -40,16 +41,31 @@ export class AddPost implements OnInit {
   get content() { return this.form.controls['content']; }
 
   onSubmit(): void {
+    const Toast = Swal.mixin({
+      toast: true,
+      position: 'top-end',
+      showConfirmButton: false,
+      timer: 3000,
+    });
+
     if (this.form.invalid) {
       this.form.markAllAsTouched();
+      Toast.fire({
+        icon: 'error',
+        title: 'Please review your post'
+      });
       return;
     }
-    const selectedCategory = this.categories.find(c => c.id === this.category.value);
+
     this.postService.create({
       title: this.title.value!,
-      categoryId: this.category.value!,
       content: this.content.value!,
+      categoryId: this.category.value!,
     }).subscribe(() => {
+      Toast.fire({
+        icon: 'success',
+        title: 'Post Submitted Successfully'
+      });
       this.router.navigate(['/']);
     });
   }
