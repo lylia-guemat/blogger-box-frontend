@@ -1,0 +1,61 @@
+<div class="container mt-4">
+  <nav class="navbar bg-body-tertiary mb-3">
+    <div class="container-fluid">
+      <span class="navbar-brand">Blogger-Box</span>
+      <button class="btn btn-outline-success" type="button" (click)="onSubmit()">
+        <i class="bi bi-pencil-square"></i> Post
+      </button>
+    </div>
+  </nav>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" autocomplete="off">
+
+    <div class="mb-3">
+      <label class="form-label">Title:</label>
+      <input type="text" class="form-control"
+        formControlName="title"
+        [class.is-invalid]="title.invalid && title.touched"
+        [class.is-valid]="title.valid && title.touched"/>
+      <div class="invalid-feedback">
+        @if (title.errors?.['required']) { <div>Title is required</div> }
+        @if (title.errors?.['minlength']) { <div>Title should be at least 5 characters</div> }
+        @if (title.errors?.['maxlength']) { <div>Title should not exceed 150 characters</div> }
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Category:</label>
+      <select class="form-select"
+        formControlName="category"
+        [class.is-invalid]="category.invalid && category.touched"
+        [class.is-valid]="category.valid && category.touched">
+        <option value="">-- Select a category --</option>
+        @for (cat of categories; track cat.id) {
+          <option [value]="cat.id">{{ cat.name }}</option>
+        }
+      </select>
+      <div class="invalid-feedback">
+        @if (category.errors?.['required']) { <div>Category is required</div> }
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Content:</label>
+      <textarea class="form-control" rows="5"
+        formControlName="content"
+        [class.is-invalid]="content.invalid && content.touched"
+        [class.is-valid]="content.valid && content.touched">
+      </textarea>
+      <div class="invalid-feedback">
+        @if (content.errors?.['required']) { <div>Content is required</div> }
+        @if (content.errors?.['maxlength']) { <div>Post content should not exceed 2500 characters</div> }
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-end gap-2">
+      <button type="button" class="btn btn-outline-danger" [routerLink]="['/']">Close</button>
+      <button type="submit" class="btn btn-success">Post message</button>
+    </div>
+
+  </form>
+</div>
